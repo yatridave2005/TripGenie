@@ -25,14 +25,10 @@ with open("scaler.pkl", "rb") as f:
 with open("kmeans.pkl", "rb") as f:
     kmeans = pickle.load(f)
 
-# Initialize LabelEncoder (assuming it was fitted with your transport data)
-# This is a placeholder; in a real scenario, 'le' should also be loaded if it was used for training.
-le = LabelEncoder()
-# Fit with some dummy data or load a pre-fitted encoder if available
-# For demonstration, let's assume we know the classes:
-le.fit(['Train', 'Flight', 'Bus']) # Replace with actual classes from your training data
 
-# For now assuming they are already in memory
+
+
+
 
 # Cluster labels
 cluster_names = {
