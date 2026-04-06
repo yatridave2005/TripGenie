@@ -15,14 +15,14 @@ import numpy as np
 import pickle
 
 # Open files in binary read mode before loading
-with open("transport_model.pkl", "rb") as f:
-    model_clf = pickle.load(f)
-with open("cost_model.pkl", "rb") as f:
-    model_reg = pickle.load(f)
-with open("scaler.pkl", "rb") as f:
-    scaler = pickle.load(f)
-with open("kmeans.pkl", "rb") as f:
-    kmeans = pickle.load(f)
+with open("transport_model.pkl", "rb"):
+    model_clf = pickle.load()
+with open("cost_model.pkl", "rb"):
+    model_reg = pickle.load()
+with open("scaler.pkl", "rb"):
+    scaler = pickle.load()
+with open("kmeans.pkl", "rb"):
+    kmeans = pickle.load()
 
 
 
