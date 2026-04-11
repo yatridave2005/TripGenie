@@ -3,25 +3,19 @@ import pandas as pd
 import numpy as np
 import pickle
 
-# ===============================
-# PAGE CONFIG
-# ===============================
+
 st.set_page_config(
     page_title="Smart Travel Planner",
       layout="wide"
 )
 
-# ===============================
-# LOAD MODELS
-# ===============================
+
 model_clf = pickle.load(open('transport_model.pkl', 'rb'))
 model_reg = pickle.load(open('cost_model.pkl', 'rb'))
 scaler = pickle.load(open('scaler.pkl', 'rb'))
 kmeans = pickle.load(open('kmeans.pkl', 'rb'))
 
-# ===============================
-# CONSTANTS
-# ===============================
+
 destinations = ['Goa', 'Manali', 'Jaipur', 'Kerala', 'Ladakh', 'Kashmir']
 
 cluster_names = {
@@ -33,9 +27,6 @@ cluster_names = {
 
 transport_map = {0: "Bus", 1: "Flight", 2: "Train"}
 
-# ===============================
-# CUSTOM CSS (🔥 UI MAGIC)
-# ===============================
 st.markdown("""
 <style>
 .main {
@@ -63,17 +54,17 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ===============================
+
 # HEADER
-# ===============================
+
 st.title("Smart Travel Planner")
 st.caption("AI-powered travel insights for smarter decisions")
 
 st.divider()
 
-# ===============================
-# INPUT SECTION (2 COLUMNS)
-# ===============================
+
+# INPUT SECTION 
+
 col1, col2 = st.columns(2)
 
 with col1:
@@ -86,9 +77,9 @@ with col2:
 
 st.divider()
 
-# ===============================
+
 # PREP FUNCTION
-# ===============================
+
 def prepare_input(budget, trip_days, distance_km, destination):
     cols = list(model_reg.feature_names_in_)
     user = pd.DataFrame(columns=cols)
@@ -105,9 +96,8 @@ def prepare_input(budget, trip_days, distance_km, destination):
 
     return user
 
-# ===============================
 # PREDICT BUTTON
-# ===============================
+
 if st.button("Plan My Trip", use_container_width=True):
 
     user_input = prepare_input(budget, trip_days, distance_km, destination)
@@ -126,7 +116,7 @@ if st.button("Plan My Trip", use_container_width=True):
     user_input['budget_utilization'] = cost_pred / budget
     user_input['is_over_budget'] = 1 if cost_pred > budget else 0
 
-    # -------- CLUSTER --------
+ # CLUSTER
     cluster_features = [
         'budget',
         'trip_days',
@@ -139,7 +129,7 @@ if st.button("Plan My Trip", use_container_width=True):
     user_scaled = scaler.transform(user_input[cluster_features])
     cluster = kmeans.predict(user_scaled)[0]
 
-    # -------- TRANSPORT --------
+    #TRANSPORT 
     clf_features = model_clf.feature_names_in_
 
     for col in clf_features:
@@ -149,9 +139,7 @@ if st.button("Plan My Trip", use_container_width=True):
     transport_idx = model_clf.predict(user_input[clf_features])[0]
     transport = transport_map.get(transport_idx, "Unknown")
 
-    # ===============================
-    # RESULTS UI (🔥 CARDS)
-    # ===============================
+   
     st.subheader("Your Travel Insights")
 
     c1, c2, c3 = st.columns(3)
@@ -182,9 +170,9 @@ if st.button("Plan My Trip", use_container_width=True):
 
     st.divider()
 
-    # ===============================
+
     # INSIGHTS SECTION
-    # ===============================
+   
     st.subheader("Insights")
 
     if cost_pred > budget:
@@ -198,9 +186,9 @@ if st.button("Plan My Trip", use_container_width=True):
     utilization = min(int((cost_pred / budget) * 100), 100)
     st.progress(utilization, text=f"Budget Usage: {utilization}%")
 
-    # ===============================
+
     # SIMPLE VISUAL
-    # ===============================
+   
     st.subheader("Budget vs Cost")
 
     chart_data = pd.DataFrame({
