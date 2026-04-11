@@ -8,8 +8,7 @@ import pickle
 # ===============================
 st.set_page_config(
     page_title="Smart Travel Planner",
-    page_icon="🌍",
-    layout="wide"
+      layout="wide"
 )
 
 # ===============================
@@ -32,7 +31,7 @@ cluster_names = {
     3: "Luxury Short Tripper"
 }
 
-transport_map = {0: "🚌 Bus", 1: "✈️ Flight", 2: "🚆 Train"}
+transport_map = {0: "Bus", 1: "Flight", 2: "Train"}
 
 # ===============================
 # CUSTOM CSS (🔥 UI MAGIC)
@@ -67,8 +66,8 @@ st.markdown("""
 # ===============================
 # HEADER
 # ===============================
-st.title("🌍 Smart Travel Planner")
-st.caption("AI-powered travel insights for smarter decisions ✨")
+st.title("Smart Travel Planner")
+st.caption("AI-powered travel insights for smarter decisions")
 
 st.divider()
 
@@ -78,12 +77,12 @@ st.divider()
 col1, col2 = st.columns(2)
 
 with col1:
-    budget = st.slider("💰 Budget", 5000, 100000, 20000)
-    trip_days = st.slider("📅 Trip Duration (days)", 1, 10, 4)
+    budget = st.slider("Budget", 5000, 100000, 20000)
+    trip_days = st.slider("Trip Duration (days)", 1, 10, 4)
 
 with col2:
-    distance_km = st.slider("📍 Distance (km)", 100, 2500, 900)
-    destination = st.selectbox("🏝 Destination", destinations)
+    distance_km = st.slider("Distance (km)", 100, 2500, 900)
+    destination = st.selectbox("Destination", destinations)
 
 st.divider()
 
@@ -109,7 +108,7 @@ def prepare_input(budget, trip_days, distance_km, destination):
 # ===============================
 # PREDICT BUTTON
 # ===============================
-if st.button("🚀 Plan My Trip", use_container_width=True):
+if st.button("Plan My Trip", use_container_width=True):
 
     user_input = prepare_input(budget, trip_days, distance_km, destination)
 
@@ -153,7 +152,7 @@ if st.button("🚀 Plan My Trip", use_container_width=True):
     # ===============================
     # RESULTS UI (🔥 CARDS)
     # ===============================
-    st.subheader("✨ Your Travel Insights")
+    st.subheader("Your Travel Insights")
 
     c1, c2, c3 = st.columns(3)
 
@@ -186,14 +185,14 @@ if st.button("🚀 Plan My Trip", use_container_width=True):
     # ===============================
     # INSIGHTS SECTION
     # ===============================
-    st.subheader("📊 Insights")
+    st.subheader("Insights")
 
     if cost_pred > budget:
-        st.error("⚠️ This trip exceeds your budget!")
+        st.error("This trip exceeds your budget!")
     else:
-        st.success("✅ This trip is within your budget")
+        st.success("This trip is within your budget")
 
-    st.info(f"💸 Cost per day: ₹{int(cost_pred/trip_days)}")
+    st.info(f"Cost per day: ₹{int(cost_pred/trip_days)}")
 
     # Progress bar for budget usage
     utilization = min(int((cost_pred / budget) * 100), 100)
@@ -202,7 +201,7 @@ if st.button("🚀 Plan My Trip", use_container_width=True):
     # ===============================
     # SIMPLE VISUAL
     # ===============================
-    st.subheader("📈 Budget vs Cost")
+    st.subheader("Budget vs Cost")
 
     chart_data = pd.DataFrame({
         "Type": ["Budget", "Estimated Cost"],
